@@ -213,15 +213,17 @@ jobs:
 - **Required checks are a ruleset, GitHub-side**, not a file. The repo
   went public on 2026-12-01, which unlocked rulesets (they are unavailable
   for private repositories on the free plan). Two exist from that day,
-  copied from pluvian: `protect-main` on `refs/heads/main` (no deletion,
-  no force pushes, linear history) and `protect-release-tags` on
-  `refs/tags/v*` (no deletion, no re-pointing), neither with a bypass
-  actor. Merging is squash-only and the head branch is deleted on merge.
-  The status checks `test`, `audit`, `semgrep`, `gitleaks` join
-  `protect-main` the day CI lands, with the strict up-to-date policy
-  pluvian uses. Until then the gate is by convention: nothing merges with
-  a red job, and a push straight to `main` is the known bypass (pluvian's
-  LESSONS record eight bypassed violations from one such push).
+  mirroring pluvian's to the letter: `require-ci-on-main` on
+  `refs/heads/main` (no deletion, linear history) and
+  `protect-release-tags` on `refs/tags/v*` (no deletion, no re-pointing),
+  neither with a bypass actor. Merging is squash-only and the head branch
+  is deleted on merge. The status checks `test`, `audit`, `semgrep`,
+  `gitleaks` join `require-ci-on-main` the day CI lands, with the strict
+  up-to-date policy pluvian uses (`vscode` is the one check engyos does
+  not have: no extension). Until then the gate is by convention: nothing
+  merges with a red job, and a push straight to `main` is the known
+  bypass (pluvian's LESSONS record eight bypassed violations from one
+  such push).
 
 ## Renovate
 

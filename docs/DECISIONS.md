@@ -324,3 +324,12 @@ do pluvian: `non_fast_forward` em main, que lá só existe em tags.
 Pendente: os checks `test`, `audit`, `semgrep`, `gitleaks` entram em
 `protect-main` quando houver CI. Rejected: GitHub Pro (pago,
 desnecessário para uma pessoa); manter privado e sem proteção.
+
+## 2026-12-01 — repo — ruleset de main espelha o pluvian ao pé da letra
+Choice: `non_fast_forward` removido e o ruleset renomeado para
+`require-ci-on-main`; ficam `deletion` e `required_linear_history`, como
+no pluvian, e os checks de status entram quando houver CI. Why: decisão
+do usuário ("espelhar o pluvian ao pé da letra"). Supersedes a cláusula
+`non_fast_forward` da entrada anterior. Consequência: force push em main
+volta a ser possível para quem tem write, a mesma exposição que o pluvian
+tem hoje; deletar main e histórico não linear continuam bloqueados.
