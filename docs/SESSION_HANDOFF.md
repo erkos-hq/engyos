@@ -26,7 +26,7 @@ Rolling log. Append per session; never delete prior sections.
 **Goal:** answer the four day-one questions and produce the design spec.
 
 **Shipped:**
-- 35 decisions and two evidence entries appended to `docs/DECISIONS.md`
+- 38 decisions and three evidence entries appended to `docs/DECISIONS.md`
   as they were made (five grilling rounds, the DSL vocabulary, the
   standing rules that every pluvian DSL/engine precept and the whole
   TDD/quality/security gate apply here, and the enum/identifier line).
@@ -35,7 +35,9 @@ Rolling log. Append per session; never delete prior sections.
   laptop-agent config text; process-environment *names* are the only
   static handle on inheritance. (2) Inventory of pluvian's real gate:
   actions pinned by major tag (not digest), ESLint not type-aware,
-  Stryker dev-only, CodeQL needs a public repo.
+  Stryker dev-only, CodeQL needs a public repo. (3) pluvian's `07` says
+  Renovate runs weekly with `:pinDigests`; its `renovate.json` has
+  neither (cadence is the app's setting).
 - `docs/specs/00-05`: ADR (inherits pluvian's, with a precept-by-precept
   map: P1-P9, E1-E12, D1-D6, W1-W4), product overview (bet + measurement,
   positioning, two ramps), identity registry DSL (`vouch().by()`, enums,
@@ -53,10 +55,15 @@ Rolling log. Append per session; never delete prior sections.
   API, mirroring pluvian's to the letter: `require-ci-on-main` (deletion
   and linear history on `refs/heads/main`) and `protect-release-tags`
   (deletion, update on `refs/tags/v*`). No bypass actors.
+- PR `erkos-hq/engyos#1` merged 2026-12-01 as `3453635` (squash): the six
+  specs, decisions, lessons and this log. `AGENTS.md` bootstrap now points
+  at `docs/specs/` and records the standing rule about pluvian's precepts.
 
 **Deferred / blocked:**
-- PR `erkos-hq/engyos#1` from branch `docs/session-1-design`; squash on
-  merge. Nothing on `main` yet.
+- Renovate: the app is installed on the org in **all repositories** mode
+  since 2026-12-01 (it was "selected"). `renovate.json`, copied from
+  pluvian, ships in the scaffold PR together with the first
+  `package.json`, so no onboarding PR is opened.
 - Status checks (`test`, `audit`, `semgrep`, `gitleaks`) join
   `require-ci-on-main` the day CI lands. CodeQL has nothing to scan until
   code exists; `codeql.yml` ships with the scaffold.

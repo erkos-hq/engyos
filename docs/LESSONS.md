@@ -26,3 +26,4 @@ own entry below; pluvian's still apply.)
 
 **AVOID** (don't repeat):
 - Naming a tool in an agent's description that the repo does not install (pluvian's `code-quality` frontmatter names `eslint-plugin-security`). Copy installed tools, not descriptions.
+- Carrying a summary line from the predecessor's spec into the sibling's spec without opening the file it describes. "Weekly" came from pluvian's `07`, not from its `renovate.json`, which has no schedule. The inventory had the file; the spec quoted the doc.

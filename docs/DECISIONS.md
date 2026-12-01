@@ -333,3 +333,22 @@ do usuário ("espelhar o pluvian ao pé da letra"). Supersedes a cláusula
 `non_fast_forward` da entrada anterior. Consequência: force push em main
 volta a ser possível para quem tem write, a mesma exposição que o pluvian
 tem hoje; deletar main e histórico não linear continuam bloqueados.
+
+## 2026-12-01 — deps — app do Renovate na org em modo "all repositories"
+Choice: a instalação do Renovate em `erkos-hq` passou de "selected" para
+"all"; engyos e todo repo futuro ficam cobertos sem ativação manual.
+Why: cada repo novo repetia o passo (pendência registrada no handoff do
+erkos-dev); o usuário trocou o modo. Consequência: o `renovate.json`
+copiado do pluvian entra no PR do scaffold junto do primeiro
+`package.json`, para não nascer PR de onboarding. Rejected: adicionar
+repo a repo.
+
+## 2026-12-01 — evidence — terceira divergência doc/config do pluvian: Renovate
+Fato: o spec 07 do pluvian diz "grouped, weekly" com `:pinDigests`; o
+`renovate.json` real não tem schedule nem `:pinDigests`. O arquivo:
+`config:recommended`, `:semanticCommitsDisabled`, `prConcurrentLimit: 10`,
+três grupos com prefixo (`deps:` para dependências de produção e de dev
+do packages/cli, `ci:` para github-actions), majors com aprovação no
+dashboard, o major do TypeScript bloqueado, alertas de vulnerabilidade
+com label security. Consequência: o spec 05 foi corrigido para descrever
+o arquivo, e a tabela de divergências ganhou a terceira linha.

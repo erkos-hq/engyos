@@ -227,11 +227,25 @@ jobs:
 
 ## Renovate
 
-`renovate.json` copied from pluvian: `config:recommended`,
-`:semanticCommitsDisabled`, npm and `github-actions` managers, grouped,
-weekly, **majors behind dashboard approval**, and the TypeScript major
-blocked until typescript-eslint supports it (TS 7 ships no compiler API).
-Renovate, never Dependabot.
+`renovate.json` copied from pluvian, from the file and not from its
+docs (the file has no schedule; "weekly" in pluvian's `07` is not in the
+config):
+
+- `config:recommended`, `:semanticCommitsDisabled`, `prConcurrentLimit: 10`.
+- Three groups, each with a conventional-commit prefix: production
+  dependencies of `packages/cli` (`deps:`), dev dependencies (`deps:`),
+  and `github-actions` bumps (`ci:`).
+- **Majors behind dashboard approval**: they wait in the Dependency
+  Dashboard issue until a human approves them.
+- The TypeScript major blocked until typescript-eslint supports it
+  (TS 7 ships no compiler API).
+- Vulnerability alerts labelled `security`.
+
+The Renovate app is installed on the `erkos-hq` org for **all
+repositories** since 2026-12-01, so nothing needs activating per repo.
+Run cadence lives in the app's settings, not in the file. The file ships
+in the same PR as the first `package.json`, so no onboarding PR is
+opened. Renovate, never Dependabot.
 
 ## Dev-time subagents
 
@@ -308,10 +322,12 @@ A change is done only when **all** hold:
 
 ## Where pluvian's doc and config disagree
 
-Recorded, not resolved here. engyos copies the config in both cases,
-because the config is what runs. Each is a one-line change when wanted.
+Recorded, not resolved here. engyos copies the config in every case,
+because the config is what runs. The first two are a one-line change when
+wanted.
 
 | | pluvian's doc says | pluvian's config does | engyos |
 |---|---|---|---|
 | Action pinning | digest-pinned actions (`07`) | major tags (`actions/checkout@v7`), bumped by Renovate's `github-actions` manager; `:pinDigests` not enabled | tags + Renovate. `:pinDigests` is the one-line upgrade, and the same logic as "never `@latest`" argues for it |
 | Type-aware lint | "our lint gate is type-aware" (DECISIONS, 2026-11-06) | `eslint.config.js` has no `project` or `projectService`; typescript-eslint recommended only | as the config. `tsc --noEmit` strict is the type gate |
+| Renovate cadence | "grouped, weekly" with `:pinDigests` (`07`) | `renovate.json` has no schedule and no `:pinDigests`; cadence is the app's installation setting | the file: no schedule in `renovate.json` |
