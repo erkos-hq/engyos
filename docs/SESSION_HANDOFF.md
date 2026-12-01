@@ -47,12 +47,19 @@ Rolling log. Append per session; never delete prior sections.
   to port, and where pluvian's doc and config disagree).
 - `docs/ENGYOS.md`: four open questions struck through with resolutions.
 - `docs/LESSONS.md`: first two own entries.
+- Repo **public since 2026-12-01** (ahead of the first publish), after a
+  sweep for emails, tokens, keys and absolute paths found none. Merge is
+  squash-only with the head branch auto-deleted. Two rulesets created via
+  API, copied from pluvian: `protect-main` (deletion, non_fast_forward,
+  linear history on `refs/heads/main`) and `protect-release-tags`
+  (deletion, update on `refs/tags/v*`). No bypass actors.
 
 **Deferred / blocked:**
-- Committed on branch `docs/session-1-design`; lands on `main` via a
-  squash PR. Nothing on `main` yet.
-- Repo goes public before the first publish (decided, not done). Until
-  then: no ruleset for required checks, no CodeQL (free plan, private).
+- PR `erkos-hq/engyos#1` from branch `docs/session-1-design`; squash on
+  merge. Nothing on `main` yet.
+- Status checks (`test`, `audit`, `semgrep`, `gitleaks`) join
+  `protect-main` the day CI lands. CodeQL has nothing to scan until code
+  exists; `codeql.yml` ships with the scaffold.
 - npm: resolved as no-op; the `@erkos` scope ownership is the protection.
 - Two open one-liners from the gate inventory (spec 05, last table):
   `:pinDigests` for actions, and type-aware ESLint. Both copy pluvian's

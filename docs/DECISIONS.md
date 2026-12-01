@@ -310,3 +310,17 @@ fixtures com segredo falso dependem de allowlist no .gitleaks.toml; o
 frontmatter do code-quality nomeia um eslint-plugin-security que não está
 instalado. Consequência: o spec 05 copia o que está ligado e registra as
 duas divergências numa tabela, cada uma a um `one-liner` de distância.
+
+## 2026-12-01 — repo — público desde já; só squash; dois rulesets
+Choice: `erkos-hq/engyos` virou público em 2026-12-01 (adianta "público
+antes do primeiro publish", decisão já tomada); merge só por squash, com
+a branch de origem apagada; rulesets `protect-main` (deleção, force push
+e histórico linear em `refs/heads/main`) e `protect-release-tags`
+(deleção e update em `refs/tags/v*`), sem ator com bypass. Why: o GitHub
+pediu proteção de branch e o plano free só entrega rulesets e CodeQL
+para repo público (403 verificado nas duas APIs); o conteúdo já era
+público-safe (varredura sem email, token ou caminho absoluto). Diferença
+do pluvian: `non_fast_forward` em main, que lá só existe em tags.
+Pendente: os checks `test`, `audit`, `semgrep`, `gitleaks` entram em
+`protect-main` quando houver CI. Rejected: GitHub Pro (pago,
+desnecessário para uma pessoa); manter privado e sem proteção.

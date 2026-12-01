@@ -153,8 +153,8 @@ One line each; the full reasoning is in `../DECISIONS.md`.
 - The registry DSL (`02`) is designed around TypeScript's type system
   exactly as pluvian's is.
 - Distribution (`03`) is built around `npx` and `engyos.json`.
-- The repo goes public before the first publish, so `--provenance`
-  works and the specs are public like pluvian's.
+- The repo is public since 2026-12-01, so `--provenance` works and the
+  specs are public like pluvian's.
 - No npm stub: the `@erkos` scope is owned, which is the squat
   protection. First publish is the first npx-able slice
   (`03` §"The v0 slice").

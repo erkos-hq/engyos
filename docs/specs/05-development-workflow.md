@@ -134,13 +134,13 @@ source). engyos re-evaluates its own exclusion list on the first run and
 documents **each** exclusion with its reason in `ci.yml`. An exclusion
 without a reason is a finding.
 
-### CodeQL starts when the repo goes public
+### CodeQL, live since the repo went public
 
 On the free plan, code scanning is unavailable for private repositories
-(the same limitation erkos-dev hit). `codeql.yml` is committed from day
-one with its schedule (every push to `main`, every PR, a weekly cron,
-`workflow_dispatch`), and it starts producing results the day the repo is
-public, which the ADR already schedules before the first publish.
+(the same limitation erkos-dev hit), so the repo was made public on
+2026-12-01, ahead of the first publish. `codeql.yml` is committed from
+day one with its schedule (every push to `main`, every PR, a weekly cron,
+`workflow_dispatch`). There is nothing to scan until code exists.
 
 ### Secrets scanning
 
@@ -210,11 +210,17 @@ jobs:
   surfaces only at publish time, as `ENEEDAUTH`.
 - **Security scans are not re-run on tags.** A tag points at an
   already-merged, already-scanned commit.
-- **Required checks are a ruleset, GitHub-side**, not a file: `test`,
-  `audit`, `semgrep`, `gitleaks` on `main`, squash-merge. Rulesets are
-  unavailable for private repositories on the free plan. Until the repo is
-  public, the gate is enforced by convention: nothing merges with a red
-  job, and an owner push straight to `main` is the known bypass (pluvian's
+- **Required checks are a ruleset, GitHub-side**, not a file. The repo
+  went public on 2026-12-01, which unlocked rulesets (they are unavailable
+  for private repositories on the free plan). Two exist from that day,
+  copied from pluvian: `protect-main` on `refs/heads/main` (no deletion,
+  no force pushes, linear history) and `protect-release-tags` on
+  `refs/tags/v*` (no deletion, no re-pointing), neither with a bypass
+  actor. Merging is squash-only and the head branch is deleted on merge.
+  The status checks `test`, `audit`, `semgrep`, `gitleaks` join
+  `protect-main` the day CI lands, with the strict up-to-date policy
+  pluvian uses. Until then the gate is by convention: nothing merges with
+  a red job, and a push straight to `main` is the known bypass (pluvian's
   LESSONS record eight bypassed violations from one such push).
 
 ## Renovate
