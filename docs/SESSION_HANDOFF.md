@@ -20,3 +20,56 @@ Rolling log. Append per session; never delete prior sections.
 **Next resume step:**
 - Read docs/ENGYOS.md; answer (or sharpen) the four open questions;
   first real deliverable is the design spec (docs/specs/0001-*).
+
+## Session 1 — 2026-12-01 — design session (grilling)
+
+**Goal:** answer the four day-one questions and produce the design spec.
+
+**Shipped:**
+- 35 decisions and two evidence entries appended to `docs/DECISIONS.md`
+  as they were made (five grilling rounds, the DSL vocabulary, the
+  standing rules that every pluvian DSL/engine precept and the whole
+  TDD/quality/security gate apply here, and the enum/identifier line).
+- Evidence entries in `DECISIONS.md`: (1) local inventory (structure
+  only, values redacted). Agent credentials are legible in CI and not in
+  laptop-agent config text; process-environment *names* are the only
+  static handle on inheritance. (2) Inventory of pluvian's real gate:
+  actions pinned by major tag (not digest), ESLint not type-aware,
+  Stryker dev-only, CodeQL needs a public repo.
+- `docs/specs/00-05`: ADR (inherits pluvian's, with a precept-by-precept
+  map: P1-P9, E1-E12, D1-D6, W1-W4), product overview (bet + measurement,
+  positioning, two ramps), identity registry DSL (`vouch().by()`, enums,
+  discriminated credential union, ROP validation), sources and checks
+  (three sources, six checks, three outcomes with typed reasons, exit
+  codes, CLI, `engyos.json`), phases (2: introspection, policy DSL, real
+  escalation, aggregation; 3: builder; never-list), development workflow
+  (TDD, test layers, the gate item by item, CI layout, subagents, skills
+  to port, and where pluvian's doc and config disagree).
+- `docs/ENGYOS.md`: four open questions struck through with resolutions.
+- `docs/LESSONS.md`: first two own entries.
+- Repo **public since 2026-12-01** (ahead of the first publish), after a
+  sweep for emails, tokens, keys and absolute paths found none. Merge is
+  squash-only with the head branch auto-deleted. Two rulesets created via
+  API, mirroring pluvian's to the letter: `require-ci-on-main` (deletion
+  and linear history on `refs/heads/main`) and `protect-release-tags`
+  (deletion, update on `refs/tags/v*`). No bypass actors.
+
+**Deferred / blocked:**
+- PR `erkos-hq/engyos#1` from branch `docs/session-1-design`; squash on
+  merge. Nothing on `main` yet.
+- Status checks (`test`, `audit`, `semgrep`, `gitleaks`) join
+  `require-ci-on-main` the day CI lands. CodeQL has nothing to scan until
+  code exists; `codeql.yml` ships with the scaffold.
+- npm: resolved as no-op; the `@erkos` scope ownership is the protection.
+- Two open one-liners from the gate inventory (spec 05, last table):
+  `:pinDigests` for actions, and type-aware ESLint. Both copy pluvian's
+  config for now.
+
+**Next resume step:**
+- Read `docs/specs/03` §"The v0 slice" and `docs/specs/05` whole.
+  Scaffold `packages/cli` from pluvian's layout: package.json, tsconfig,
+  eslint, prettier, vitest (coverage floors), stryker, `.gitattributes`,
+  `.gitleaks.toml` (allowlist the fixture paths), `renovate.json`,
+  `ci.yml`/`codeql.yml`/`release.yml` with `working-directory:
+  packages/cli`. Port the three subagents into `.zcode/agents/` and the
+  three skills. Then TDD from `result/` and `vocabulary/` up.

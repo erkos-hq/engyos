@@ -29,16 +29,32 @@ real spec (pluvian-style `docs/specs/`) when design starts.
 - Pluvian's brand lesson applies: the product name must survive PT/EN
   phonetic screening (the "malurus/mal" story).
 
+## Design started (2026-12-01)
+
+`docs/specs/00-05` are now the source of truth; this seed is history.
+`DECISIONS.md` holds the 25 one-liners behind them.
+
 ## Open questions (day-one agenda)
 
-1. What does an "agent identity" actually bind? (key? OIDC client?
-   workload identity? all three?) — defines the IR schema.
-2. Where does engyos run — a policy engine over existing IdPs (the
+All four resolved in Session 1 (2026-12-01); one-liners in `DECISIONS.md`.
+Kept struck-through, never deleted.
+
+1. ~~What does an "agent identity" actually bind? (key? OIDC client?
+   workload identity? all three?) — defines the IR schema.~~
+   Resolved: fiador + workload, never the key; credentials attach via
+   grant as a discriminated union.
+2. ~~Where does engyos run — a policy engine over existing IdPs (the
    pluvian pattern: static analysis of what EXISTS) vs. an issuing
-   authority (it MINTS credentials)? The founding lean was engine-first.
-3. Repo: `erkos-hq/engyos` mono-repo with packages/ like pluvian?
-4. npm: **@erkos/engyos not reserved yet** (verified 404, 2026-12-01) —
-   squat protection, one `npm publish` of a stub away.
+   authority (it MINTS credentials)? The founding lean was engine-first.~~
+   Resolved: registry + static engine; live introspection is phase 2,
+   issuing is phase 3.
+3. ~~Repo: `erkos-hq/engyos` mono-repo with packages/ like pluvian?~~
+   Resolved: `packages/cli`, one package, no root package.json.
+4. ~~npm: **@erkos/engyos not reserved yet** (verified 404, 2026-12-01) —
+   squat protection, one `npm publish` of a stub away.~~
+   Resolved: no stub. The premise was wrong: the `@erkos` scope is owned
+   (`@erkos/pluvian`), so squat protection already exists. First publish
+   = first npx-able slice, through the release pipeline.
 
 ## Predecessors
 
