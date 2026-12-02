@@ -242,7 +242,11 @@ config):
 - Vulnerability alerts labelled `security`.
 
 The Renovate app is installed on the `erkos-hq` org for **all
-repositories** since 2026-12-01, so nothing needs activating per repo.
+repositories** since 2026-12-01. That install mode defaults to **Silent**
+on the Mend side (`dryRun=lookup`: the repo is checked, but no PRs and no
+issues are delivered), so "Dependency Updates (Renovate)" must be set to
+active for this repo, or org-wide, before the scaffold PR merges. The
+proof is the "Dependency Dashboard" issue appearing.
 Run cadence lives in the app's settings, not in the file. The file ships
 in the same PR as the first `package.json`, so no onboarding PR is
 opened. Renovate, never Dependabot.
