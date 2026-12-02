@@ -96,9 +96,16 @@ here.
   `onboarded` = onboarded, no Renovate PR merged yet, checked daily;
   `activated` = at least one Renovate PR merged, checked every 4h on the
   Community plan.
-- **PENDING USER:** in developer.mend.io, set "Dependency Updates
+- ~~**PENDING USER:** in developer.mend.io, set "Dependency Updates
   (Renovate)" to active for engyos, or org-wide. engyos's own page was
-  not checked; Silent is the expected default.
+  not checked; Silent is the expected default.~~ (done 2026-12-02: the
+  user set Interactive on all three repos.)
+- **Mend shows `failed` for engyos until the scaffold lands — expected.**
+  Job log of 2026-12-02: no `renovate.json` and 0 package files → Renovate
+  result `no-package-files` ("Repository has no package files - skipping",
+  exit code 0; the hosted app runs with `onboardingNoDeps: disabled`, so
+  no Configure Renovate PR is opened). It clears when the scaffold PR
+  brings `renovate.json` and `package.json`. Not a job error.
 - **Add to the scaffold PR's checklist:** after merge, confirm the
   "Dependency Dashboard" issue appears. If it does not, read the repo's
   "Dependency Updates (Renovate)" setting before anything else.
