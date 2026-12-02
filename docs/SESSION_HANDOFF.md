@@ -100,12 +100,15 @@ here.
   (Renovate)" to active for engyos, or org-wide. engyos's own page was
   not checked; Silent is the expected default.~~ (done 2026-12-02: the
   user set Interactive on all three repos.)
-- **Mend shows `failed` for engyos until the scaffold lands — expected.**
+- **Mend shows engyos as `failed` on the first job after Interactive is
+  switched on, then `disabled` — both expected until the scaffold lands.**
   Job log of 2026-12-02: no `renovate.json` and 0 package files → Renovate
-  result `no-package-files` ("Repository has no package files - skipping",
-  exit code 0; the hosted app runs with `onboardingNoDeps: disabled`, so
-  no Configure Renovate PR is opened). It clears when the scaffold PR
-  brings `renovate.json` and `package.json`. Not a job error.
+  result `no-package-files`, reported as `status: disabled, enabled: false`
+  ("Repository has no package files - skipping", exit code 0; the hosted
+  app runs with `onboardingNoDeps: disabled`, so no Configure Renovate PR
+  is opened). Not a job error. A `disabled` repo is swept only monthly,
+  so after the scaffold PR merges, check that the status moves off
+  `disabled` and force a run from the dashboard if it does not.
 - **Add to the scaffold PR's checklist:** after merge, confirm the
   "Dependency Dashboard" issue appears. If it does not, read the repo's
   "Dependency Updates (Renovate)" setting before anything else.
