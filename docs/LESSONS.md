@@ -27,3 +27,11 @@ own entry below; pluvian's still apply.)
 **AVOID** (don't repeat):
 - Naming a tool in an agent's description that the repo does not install (pluvian's `code-quality` frontmatter names `eslint-plugin-security`). Copy installed tools, not descriptions.
 - Carrying a summary line from the predecessor's spec into the sibling's spec without opening the file it describes. "Weekly" came from pluvian's `07`, not from its `renovate.json`, which has no schedule. The inventory had the file; the spec quoted the doc.
+
+## 2026-12-02 — Renovate — "all repositories" installs are born Silent
+
+**KEEP** (do again):
+- Before writing "covered without activation" about a third-party install mode, open the vendor's doc for that mode. Mend defaults "All repositories" installs to Silent (`dryRun=lookup`) so that each repo's admin opts in. The first Renovate check for any erkos repo is the dashboard's "Dependency Updates (Renovate)" setting, not the Dependency Dashboard issue. Found on erkos.dev after its config sat two days with no issue and no PRs; full writeups in erkos-dev and pluvian `docs/LESSONS.md` (2026-12-02).
+
+**AVOID** (don't repeat):
+- Recording a consequence that was never observed. "Engyos e todo repo futuro ficam cobertos sem ativação manual" (DECISIONS 2026-12-01) and "so nothing needs activating per repo" (spec 05) went into the docs the day the mode changed, before any new repo had run under it. Same family as the "weekly" line above: a claim about Renovate copied from intent instead of from the vendor's behavior.

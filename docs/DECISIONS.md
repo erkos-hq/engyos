@@ -352,3 +352,18 @@ do packages/cli, `ci:` para github-actions), majors com aprovação no
 dashboard, o major do TypeScript bloqueado, alertas de vulnerabilidade
 com label security. Consequência: o spec 05 foi corrigido para descrever
 o arquivo, e a tabela de divergências ganhou a terceira linha.
+
+## 2026-12-02 — evidence — instalação "all repositories" nasce em Silent
+Fato: no painel da Mend (developer.mend.io), o `erkos.dev` mostra
+"Dependency Updates (Renovate): Silent" e por isso não tem issue
+Dependency Dashboard nem PR, embora o Renovate já tenha rodado e
+encontrado updates. O doc da Mend (Mend-hosted Apps Configuration) diz
+que a instalação com a opção "All repositories" cai em Silent
+(`dryRun=lookup`: "It is not just no PRs, it is also no Issues"), e que a
+instalação com repos selecionados "always leads to onboarding PRs". O
+pluvian entrega PRs porque era instalação com repo selecionado.
+Consequência: o "cobertos sem ativação manual" da entrada de 2026-12-01
+não vale do lado da Mend; o spec 05 §Renovate foi corrigido. Pendente
+(usuário): trocar "Dependency Updates (Renovate)" de Silent para o modo
+ativo, para o engyos ou na org inteira, e conferir depois que a issue
+Dependency Dashboard aparece.

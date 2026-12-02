@@ -80,3 +80,25 @@ Rolling log. Append per session; never delete prior sections.
   `ci.yml`/`codeql.yml`/`release.yml` with `working-directory:
   packages/cli`. Port the three subagents into `.zcode/agents/` and the
   three skills. Then TDD from `result/` and `vocabulary/` up.
+
+## Session 1 addendum — 2026-12-02 — Renovate: all-repositories installs are born Silent
+
+Written from the pluvian/erkos.dev session, not from a working session
+here.
+
+- **Completes "Deferred / blocked → Renovate" above:** the
+  all-repositories mode does not make a repo deliver. Mend defaults that
+  install mode to Silent (`dryRun=lookup`): no PRs and no issues. Seen on
+  erkos.dev (status `onboarded`, a job that found updates, nothing on
+  GitHub). Corrected in `spec 05` §Renovate; `DECISIONS.md` evidence
+  entry 2026-12-02; `LESSONS.md` 2026-12-02.
+- **Status semantics** (Mend docs, Job Scheduling): `new` = never ran;
+  `onboarded` = onboarded, no Renovate PR merged yet, checked daily;
+  `activated` = at least one Renovate PR merged, checked every 4h on the
+  Community plan.
+- **PENDING USER:** in developer.mend.io, set "Dependency Updates
+  (Renovate)" to active for engyos, or org-wide. engyos's own page was
+  not checked; Silent is the expected default.
+- **Add to the scaffold PR's checklist:** after merge, confirm the
+  "Dependency Dashboard" issue appears. If it does not, read the repo's
+  "Dependency Updates (Renovate)" setting before anything else.
